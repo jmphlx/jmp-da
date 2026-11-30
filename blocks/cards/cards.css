@@ -434,6 +434,9 @@
           max-height: 350px;
           width: 100%;
         }
+        .cards-card-body {
+          width: auto;
+        }
       }
     }
   }
@@ -642,6 +645,7 @@
         .cards-card-body {
           width: auto;
           min-height: auto;
+          padding: 24px;
         }
       }
     }
@@ -742,6 +746,7 @@
         .cards-card-body {
           width: auto;
           min-height: auto;
+          padding: 24px;
           p {
             &:after {
               left: 61%;
@@ -846,6 +851,7 @@
         .cards-card-body {
           width: auto;
           min-height: auto;
+          padding: 24px;
         }
       }
     }
