@@ -1152,9 +1152,9 @@ a:hover {
     line-height: 1.5;
   }
   a.button:hover {
-    color: var(--blue-hover) !important;
-    background: rgba(0, 0, 0, 0.05) !important;
-    border: 2px solid var(--blue-hover) !important;
+    color: var(--link-hover-color) !important;
+    background: rgba(0, 0, 0, 0.02) !important;
+    border: 2px solid var(--link-hover-color) !important;
   }
 }
 .button-light-blue-outline {
