@@ -19,6 +19,7 @@ Jira: AEM-1071 (implementation) — builds on AEM-1063 (research).
 | PR creation | Dashboard approval required | `dependencyDashboardApproval: true` is set repo-wide, so no update opens a PR on its own. Security fixes are the one exception. |
 | Security fixes | Immediate, ignores schedule, release-age hold and the dashboard gate | Via GitHub advisories and OSV. |
 | Lockfile maintenance | Monthly, 1st of the month — needs approval like everything else | Refreshes transitive pins in `package-lock.json`. |
+| PR footer | Links the block test page on the PR's branch and on `main` | [`/en/drafts/noah/renovate-bot`](https://da.live/canvas#/jmphlx/jmp-da/en/drafts/noah/renovate-bot) holds one of every block, so a reviewer can compare a dependency bump side by side. The branch name is lowercased and anything outside `a-z0-9-` becomes `-` to make it a valid AEM preview hostname. |
 
 The **Dependency Dashboard** issue is the control surface, and with the repo-wide
 approval gate on it is the only way a PR gets created (security fixes aside). It
