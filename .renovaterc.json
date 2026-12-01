@@ -14,7 +14,7 @@
   "minimumReleaseAge": "3 days",
   "labels": ["dependencies", "renovate"],
   "branchPrefix": "renovate-",
-  "prFooter": "---\n🔎 [Branch preview](https://{{{branchName}}}--jmp-da--jmphlx.aem.page/)\n📝 [DA drafts](https://da.live/canvas#/jmphlx/jmp-da/en/drafts/noah/renovate-test)",
+  "prFooter": "---\n🔎 [Block test page on this branch](https://{{{replace '[^a-z0-9-]' '-' (lowercase branchName)}}}--jmp-da--jmphlx.aem.page/en/drafts/noah/renovate-bot) · [same page on main](https://main--jmp-da--jmphlx.aem.page/en/drafts/noah/renovate-bot)\n📝 [Edit the test page in DA](https://da.live/canvas#/jmphlx/jmp-da/en/drafts/noah/renovate-bot)",
   "dependencyDashboard": true,
   "dependencyDashboardApproval": true,
   "dependencyDashboardTitle": "Renovate Dependency Dashboard",
