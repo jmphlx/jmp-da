@@ -336,7 +336,8 @@ div.listgroup-fixed, div.listgroup  {
       box-sizing: border-box;
       box-sizing: content-box;
       align-items: center;
-      max-height: 240px;
+      height: auto;
+      max-height: 300px;
       /* border: 1px solid var(--blue); */
       border-radius: 5px;
       margin: 0 0 1.6rem 0;
