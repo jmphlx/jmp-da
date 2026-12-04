@@ -2,6 +2,10 @@
   display: none;
 }
 
+.hubspot-form {
+  display: none;
+}
+
 .trial-process-form {
   padding: 3.2rem;
   background-color: #f4f4f4;
