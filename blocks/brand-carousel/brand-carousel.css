@@ -57,6 +57,14 @@
             background-color: rgb(0 0 0 / .025);
           }
         }
+        picture, img {
+          display: block;
+          max-width: 108px;
+          width: auto;
+          max-height: 52px;
+          height: auto;
+          object-fit: contain;
+        }
       }
     }
   }
