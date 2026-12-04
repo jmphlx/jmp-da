@@ -9,6 +9,10 @@
   box-shadow: 0 12px 20px rgba(0, 0, 0, 0.06);
 }
 
+.hubspot-form {
+  display: none;
+}
+
 .trial-process-form {
   padding: 3.2rem;
   background-color: #f4f4f4;
