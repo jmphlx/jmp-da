@@ -14,6 +14,7 @@ const englishStrings = Object.freeze({
   Professional: 'Professional',
   'Academic Educator or Researcher': 'Academic Educator or Researcher',
   Next: 'Next',
+  'JMP free trial': 'JMP free trial',
   'Please select a role': 'Please select a role',
 });
 
@@ -73,6 +74,33 @@ function buildHubspotForm(config, role) {
   buildBlock(hubspotWrapper);
 }
 
+function resolveSubmitLabel(config, t, selectedRole) {
+  if (selectedRole === 'Teaching' && config.academicButtonText) {
+    return t[config.academicButtonText] || config.academicButtonText;
+  }
+  const configuredLabel = config.submitButtonText || config.nextButtonText;
+  if (configuredLabel) {
+    return t[configuredLabel] || configuredLabel;
+  }
+  return t.Next;
+}
+
+function showMessageFrame(preform, className, htmlContent) {
+  let frame = preform.parentElement.querySelector(`.${className}`);
+  if (frame) {
+    frame.innerHTML = htmlContent;
+    frame.classList.remove('hidden');
+  } else {
+    frame = createTag('div', {
+      class: className,
+    });
+    frame.innerHTML = htmlContent;
+    preform.parentElement.appendChild(frame);
+  }
+  preform.classList.add('hidden');
+  return frame;
+}
+
 function buildPreform(block, config, t) {
   const preform = createTag('form');
 
@@ -112,27 +140,18 @@ function buildPreform(block, config, t) {
 
   roleDiv.append(roleLabel, roleSelect);
 
+  const submitBtn = createTag('input', {
+    type: 'submit',
+    value: resolveSubmitLabel(config, t, ''),
+  });
+
   // Replace the browser's default required-field message with the translated one
   const updateRoleValidity = () => {
     roleSelect.setCustomValidity(roleSelect.value ? '' : t['Please select a role']);
+    submitBtn.value = resolveSubmitLabel(config, t, roleSelect.value);
   };
   updateRoleValidity();
   roleSelect.addEventListener('change', updateRoleValidity);
-
-  const academicMessageDiv = createTag('div', {
-    class: 'academic-message hidden',
-  });
-  academicMessageDiv.innerHTML = config.academicMessage || '';
-
-  roleSelect.addEventListener('change', () => {
-    const isAcademic = roleSelect.value === 'Teaching';
-    academicMessageDiv.classList.toggle('hidden', !isAcademic);
-  });
-
-  const submitBtn = createTag('input', {
-    type: 'submit',
-    value: t.Next,
-  });
 
   preform.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -142,13 +161,22 @@ function buildPreform(block, config, t) {
     const selectedRole = formData.get('role');
 
     if (selectedRole === 'Student') {
-      const messageDiv = createTag('div', {
-        class: 'student-message',
+      showMessageFrame(preform, 'student-message', config.studentMessage || '');
+    } else if (selectedRole === 'Teaching') {
+      const academicFrame = showMessageFrame(preform, 'academic-message', config.academicMessage || '');
+      const trialBtnLabel = t[config.trialButtonText] || config.trialButtonText || t['JMP free trial'];
+      const trialBtn = createTag('button', {
+        type: 'button',
+        class: 'academic-trial-btn button',
+      }, trialBtnLabel);
+
+      trialBtn.addEventListener('click', () => {
+        buildHubspotForm(config, 'Teaching');
+        preform.parentElement.classList.add('hidden');
       });
-      messageDiv.innerHTML = config.studentMessage || '';
-      preform.parentElement.appendChild(messageDiv);
-      preform.classList.add('hidden');
-    } else if (selectedRole === 'Teaching' || selectedRole === 'Professional') {
+
+      academicFrame.append(trialBtn);
+    } else if (selectedRole === 'Professional') {
       buildHubspotForm(config, selectedRole);
       preform.parentElement.classList.add('hidden');
     }
@@ -161,7 +189,7 @@ function buildPreform(block, config, t) {
     preform.append(wrapDiv);
   }
 
-  preform.append(roleDiv, academicMessageDiv, submitBtn);
+  preform.append(roleDiv, submitBtn);
   block.append(preform);
 }
 
