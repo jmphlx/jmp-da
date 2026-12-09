@@ -58,6 +58,31 @@
   div.academic-message {
     margin-bottom: 1.6rem;
   }
+  button.academic-trial-btn {
+    position: relative;
+    font-family: var(--font-secondary);
+    height: 51px;
+    min-width: 209px;
+    display: block;
+    box-sizing: border-box;
+    text-decoration: none;
+    border: 2px solid transparent;
+    padding: 14px 20px;
+    text-align: center;
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: var(--background-color) !important;
+    background-color: var(--blue);
+    /* white-space: nowrap; */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    border-radius: 5px;
+    transition: all .35s;
+    &:hover {
+      background-color: var(--link-hover-color);
+      animation: alert-gradient 5s ease-in-out infinite;
+    }
+  }
 
   input[type="submit"] {
     cursor: pointer;
