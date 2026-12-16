@@ -1923,13 +1923,13 @@ div.clm-80-20 {
       min-height: 84px;
       background-color: var(--grayLight);
       /* background: linear-gradient(90deg, #fdfdff 15%, #EFF1FE 100%); */
-      padding: 16px;
+      padding: 16px 20px 16px 16px;
       border-radius: 20px;
       display: grid;
-      grid-template-rows: .25fr 1fr;
+      grid-template-rows: auto;
       grid-template-columns: .25fr 1fr;
       gap: 0;
-      align-items: center;
+      align-items: flex-start;
       justify-content: center;
       vertical-align: middle;
       flex-wrap: wrap;
@@ -1959,6 +1959,7 @@ div.clm-80-20 {
       h5 {
         padding: 0;
         margin: 1.5rem 0 .5em 0;
+        align-self: flex-end;
       }
       h5:has(p) {
         padding: unset;
@@ -1967,6 +1968,7 @@ div.clm-80-20 {
         margin-bottom: 0;
         grid-column: 1 / 2;
 				grid-row: 1 / 3;
+        align-self: center;
       }
       p {
         margin-bottom: 0;
