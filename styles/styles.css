@@ -239,6 +239,16 @@ strong {
     color: var(--purple);
   }
 }
+.h5-purple {
+  h5 {
+    color: var(--purple);
+  }
+}
+.h6-purple {
+  h6 {
+    color: var(--purple);
+  }
+}
 .heading-blue {
   h1, h2, h3 {
     color: var(--blue);
@@ -256,6 +266,11 @@ strong {
 }
 .h5-blue {
   h5 {
+    color: var(--blue);
+  }
+}
+.h6-blue {
+  h6 {
     color: var(--blue);
   }
 }
