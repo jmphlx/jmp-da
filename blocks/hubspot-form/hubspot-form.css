@@ -203,3 +203,14 @@ div.hubspot-form-builder:has([data-hsfc-id="PostSubmit"]) {
     border: 1px solid var(--grayRule);
   }
 }
+
+.form-header-lines-2 {
+  .hubspot-form-builder {
+    div.headline {
+      h5 {
+        display: flex;
+        flex-direction: column;
+      }
+    }
+  }
+}
