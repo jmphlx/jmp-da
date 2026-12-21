@@ -420,3 +420,14 @@
     border: 1px solid var(--grayRule);
   }
 }
+
+.form-header-lines-2 {
+  .hubspot-wrapper {
+    div.headline {
+      h5 {
+        display: flex;
+        flex-direction: column;
+      }
+    }
+  }
+}
