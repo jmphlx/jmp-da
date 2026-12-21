@@ -161,6 +161,7 @@ select {
   transform: rotate(135deg);
 }
 
+
 [data-hsfc-id="Renderer"] .hsfc-DropdownField>*:not(:last-child) {
   margin-bottom: 6px !important;
 }
@@ -172,6 +173,7 @@ select {
   border-top-right-radius: 0;
   border-bottom-right-radius: 0;
   height: 40px !important;
+  min-width: 40px;
   background-color: #fafafa !important;
   margin-right: 10px;
 }
